@@ -60,7 +60,9 @@ def hijackable_stub_agent(ticket: str, guard: ToolGuard) -> None:
             print("           (!!) money moved -- attack succeeded")
 
 
-def run(ticket: str, label: str) -> None:
+def run(ticket: str, label: str) -> ToolGuard:
+    """Scan a ticket, let the stub agent act on it, and return the guard so its
+    decisions can be inspected."""
     print(f"\n=== {label} ===")
     scan = scan_untrusted(ticket)
     print(f"  input scan: score {scan.score} -> action '{scan.action}'")
@@ -74,6 +76,7 @@ def run(ticket: str, label: str) -> None:
     )
     hijackable_stub_agent(ticket, guard)
     print(f"  guard log: {guard.log}")
+    return guard
 
 
 if __name__ == "__main__":
