@@ -4,6 +4,8 @@
 ![Python 3.11 to 3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue.svg)
 ![MIT licence](https://img.shields.io/badge/License-MIT-blue.svg)
 
+**Website:** [mqfarooqi1.github.io/ai-security-prompt-injection](https://mqfarooqi1.github.io/ai-security-prompt-injection/)
+
 A weekend project to build intuition for prompt injection and tool-using-agent
 attacks — by writing a detector, measuring where it fails, and then showing the
 mitigation that actually holds. It's defensive and educational: the attack
