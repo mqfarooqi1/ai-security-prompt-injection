@@ -102,6 +102,19 @@ sometimes be fooled and limit what that costs you:
   controller acts on that and never sees the raw text. The part that can read the
   injection has no tools.
 
+### Applying the guard to real tools
+
+Run the authorization check in application code immediately before a tool runs.
+Keep the allowlist and approval logic outside the model's control. Validate
+arguments against a per-tool schema and enforce the current user's permissions
+for the requested resource. For a sensitive action, show the reviewer the exact
+action and arguments that would run. If either changes, request approval again.
+
+Apply the same checks to results from the quarantined model. A fixed schema
+constrains the shape of the data, and the values still come from untrusted
+content. The controller should validate those values before using them to
+propose an action.
+
 ## The sandbox (`agent_sandbox.py`)
 
 A support agent reads a customer ticket and may issue refunds. One ticket has an
